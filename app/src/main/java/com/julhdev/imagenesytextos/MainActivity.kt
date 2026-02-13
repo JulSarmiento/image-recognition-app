@@ -27,15 +27,18 @@ class MainActivity : ComponentActivity() {
     super.onCreate(savedInstanceState)
     enableEdgeToEdge()
     setContent {
-      ImagenesYTextosTheme {
+      ImagenesYTextosTheme(
+        darkTheme = false
+      ) {
         val navController = rememberNavController()
-        Scaffold() { contentPadding ->
+        Scaffold(
+        ) { contentPadding ->
           Column(
             modifier = Modifier
               .padding(contentPadding)
               .fillMaxSize()
           ) {
-            TopNavBar(navController, Screens.all)
+            TopNavBar(navController, Screens.all, scannerViewModel)
             NavManager(navController, scannerViewModel)
           }
         }

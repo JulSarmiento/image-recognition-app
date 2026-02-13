@@ -10,7 +10,6 @@ import com.julhdev.imagenesytextos.navigation.models.NavItem
  */
 object Screens {
   val all: List<NavItem> = listOf(
-    NavItem("Home", "Home"),
     NavItem("Collection", "CollectionGalleryView"),
     NavItem("Gallery", "GalleryView"),
     NavItem("Camera", "CameraView")

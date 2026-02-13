@@ -7,8 +7,7 @@ import androidx.navigation.compose.composable
 import com.julhdev.imagenesytextos.viewModel.ScannerViewModel
 import com.julhdev.imagenesytextos.views.CameraView
 import com.julhdev.imagenesytextos.views.CollectionGalleryView
-import com.julhdev.imagenesytextos.views.HomeView
-import com.julhdev.imagenesytextos.views.GaleryView
+import com.julhdev.imagenesytextos.views.GalleryView
 
 /**
  * Composable que maneja la navegación de la aplicación.
@@ -28,9 +27,8 @@ fun NavManager(navController: NavHostController, scannerViewModel: ScannerViewMo
     Screens.all.forEach { screen ->
       composable(screen.route) {
         when (screen.route) {
-          "Home" -> HomeView(navController, scannerViewModel)
           "Collection" -> CollectionGalleryView(navController, scannerViewModel)
-          "Gallery" -> GaleryView(navController, scannerViewModel)
+          "Gallery" -> GalleryView(navController, scannerViewModel)
           "Camera" -> CameraView(navController, scannerViewModel)
         }
       }

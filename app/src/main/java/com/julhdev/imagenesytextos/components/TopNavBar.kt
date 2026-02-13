@@ -10,6 +10,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.navigation.NavController
 import com.julhdev.imagenesytextos.navigation.models.NavItem
+import com.julhdev.imagenesytextos.viewModel.ScannerViewModel
 
 /**
  * Composable que representa la barra de navegación superior de la aplicación.
@@ -20,9 +21,12 @@ import com.julhdev.imagenesytextos.navigation.models.NavItem
 @Composable
 fun TopNavBar(
   navController: NavController,
-  routes: List<NavItem>
+  routes: List<NavItem>,
+  scannerViewModel: ScannerViewModel
 ) {
-  var selectedTab by remember { mutableIntStateOf(0) }
+  var selectedTab by remember { mutableIntStateOf(0) }.apply {
+    scannerViewModel.cleanText()
+  }
 
   PrimaryTabRow (
     selectedTabIndex = selectedTab,
