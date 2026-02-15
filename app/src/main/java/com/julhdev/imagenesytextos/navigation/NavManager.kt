@@ -27,7 +27,7 @@ fun NavManager(navController: NavHostController, scannerViewModel: ScannerViewMo
     Screens.all.forEach { screen ->
       composable(screen.route) {
         when (screen.route) {
-          "Collection" -> CollectionGalleryView(navController, scannerViewModel)
+          "Collection" -> CollectionGalleryView()
           "Gallery" -> GalleryView(navController, scannerViewModel)
           "Camera" -> CameraView(navController, scannerViewModel)
         }

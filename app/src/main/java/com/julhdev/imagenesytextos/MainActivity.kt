@@ -9,8 +9,13 @@ import androidx.activity.viewModels
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.AddAPhoto
+import androidx.compose.material3.FloatingActionButton
+import androidx.compose.material3.Icon
 import androidx.compose.material3.Scaffold
 import androidx.compose.ui.Modifier
+import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
 import com.julhdev.imagenesytextos.components.TopNavBar
 import com.julhdev.imagenesytextos.navigation.NavManager
@@ -31,8 +36,8 @@ class MainActivity : ComponentActivity() {
         darkTheme = false
       ) {
         val navController = rememberNavController()
-        Scaffold(
-        ) { contentPadding ->
+
+        Scaffold { contentPadding ->
           Column(
             modifier = Modifier
               .padding(contentPadding)
